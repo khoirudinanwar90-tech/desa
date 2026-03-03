@@ -1,0 +1,200 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * VILLAGE WEBSITE SECURITY RULES (PROTOTYPING MODE)
+     * 
+     * Core Philosophy:
+     * This ruleset implements a Database-Backed Access Control (DBAC) model for a village information portal. 
+     * Security is divided between "Public Content" (News, Announcements, Profile, Statistics) and 
+     * "Administrative Actions" (Modifying content, managing contact messages).
+     *
+     * Data Structure:
+     * - Top-level collections for main entities (news_articles, announcements, etc.).
+     * - Population statistics use a hierarchical structure with subcollections for detailed breakdowns.
+     * - Admin roles are centralized in a dedicated `/roles_admin` collection.
+     *
+     * Key Security Decisions:
+     * 1. DBAC for Admins: Administrative privileges are determined by the existence of a user's UID 
+     *    in the `/roles_admin` collection. This allows for fast, centralized permission checks.
+     * 2. Public Read Access: Information vital to the village (news, statistics, profile) is 
+     *    publicly readable to ensure the website serves its purpose for all visitors.
+     * 3. Anonymous Feedback: The contact form allows anonymous creation of messages but restricts 
+     *    reading/processing of those messages to authenticated administrators.
+     * 4. Structural Segregation: Administrative role management is separated from content 
+     *    collections to prevent accidental permission leaks.
+     *
+     * Prototyping Mode Strategy:
+     * - Authorization (WHO can access) is strictly enforced using `isAdmin()` and `isSignedIn()`.
+     * - Data Shape (WHAT data looks like) is flexible. We validate only the 'id' field to 
+     *   ensure relational integrity between the document path and its internal data.
+     */
+
+    // --- Helper Functions ---
+
+    /** @description Checks if the user is authenticated with Firebase Auth. */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /** @description Verifies if the authenticated user has an entry in the roles_admin collection. */
+    function isAdmin() {
+      return isSignedIn() && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
+
+    /** @description Checks if the document exists in the current collection. */
+    function existsInPath() {
+      return resource != null;
+    }
+
+    /** @description Validates that the 'id' field in the incoming data matches the document ID in the path. */
+    function matchesPathId(id) {
+      return request.resource.data.id == id;
+    }
+
+    /** @description Ensures that the 'id' field remains unchanged during an update. */
+    function isIdImmutable() {
+      return request.resource.data.id == resource.data.id;
+    }
+
+    // --- Collection Rules ---
+
+    /**
+     * @description Management of administrative roles.
+     * @path /roles_admin/{uid}
+     * @allow (create) Signed-in user 'user_123' creates a role for 'user_456'.
+     * @deny (create) Unauthenticated visitor attempts to create an admin entry.
+     * @principle DBAC management restricted to authenticated users.
+     */
+    match /roles_admin/{uid} {
+      allow get: if isSignedIn();
+      allow list: if isAdmin();
+      allow create: if isSignedIn() && matchesPathId(uid);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+
+    /**
+     * @description Public news articles and blog posts.
+     * @path /news_articles/{articleId}
+     * @allow (get) Public visitor reads a news article.
+     * @deny (create) Non-admin user attempts to publish a news article.
+     * @principle Public read with admin-only writes.
+     */
+    match /news_articles/{articleId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(articleId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+
+    /**
+     * @description Official village announcements.
+     * @path /announcements/{announcementId}
+     * @allow (list) Public visitor views the announcements feed.
+     * @deny (update) Authenticated but non-admin user tries to edit an announcement.
+     * @principle Public read with admin-only writes.
+     */
+    match /announcements/{announcementId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(announcementId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+
+    /**
+     * @description Public contact form submissions.
+     * @path /contact_messages/{messageId}
+     * @allow (create) Anonymous user submits a contact message.
+     * @deny (list) Public visitor tries to read messages sent by others.
+     * @principle Public creation (unauthenticated) with admin-only read/processing.
+     */
+    match /contact_messages/{messageId} {
+      allow get, list: if isAdmin();
+      allow create: if matchesPathId(messageId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+
+    /**
+     * @description Static village profile and contact information.
+     * @path /village_profile/main
+     * @allow (get) Public visitor views the 'About Us' or 'Vision' page.
+     * @deny (delete) Anyone attempts to delete the primary village profile.
+     * @principle Singleton document with public read and admin write.
+     */
+    match /village_profile/{profileId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && profileId == 'main' && matchesPathId(profileId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if false; // Singleton should not be deleted
+    }
+
+    /**
+     * @description Organizational structure and member profiles.
+     * @path /organizational_members/{memberId}
+     * @allow (get) Visitor views the organizational chart.
+     * @deny (create) Anonymous user tries to add themselves to the organization.
+     * @principle Public read with admin-only writes.
+     */
+    match /organizational_members/{memberId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(memberId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+
+    /**
+     * @description Aggregated demographic and population data.
+     * @path /population_statistics/{statisticId}
+     * @allow (get) Researcher or citizen views annual population growth.
+     * @deny (update) Non-admin attempts to modify population counts.
+     * @principle Public read with admin-only writes for aggregated data.
+     */
+    match /population_statistics/{statisticId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(statisticId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+
+      /** @description Population breakdowns by age group. */
+      match /age_groups/{ageGroupId} {
+        allow get, list: if true;
+        allow create: if isAdmin() && matchesPathId(ageGroupId);
+        allow update: if isAdmin() && existsInPath() && isIdImmutable();
+        allow delete: if isAdmin() && existsInPath();
+      }
+
+      /** @description Population breakdowns by occupation. */
+      match /occupations/{occupationId} {
+        allow get, list: if true;
+        allow create: if isAdmin() && matchesPathId(occupationId);
+        allow update: if isAdmin() && existsInPath() && isIdImmutable();
+        allow delete: if isAdmin() && existsInPath();
+      }
+
+      /** @description Population breakdowns by education level. */
+      match /education_levels/{educationId} {
+        allow get, list: if true;
+        allow create: if isAdmin() && matchesPathId(educationId);
+        allow update: if isAdmin() && existsInPath() && isIdImmutable();
+        allow delete: if isAdmin() && existsInPath();
+      }
+    }
+
+    /**
+     * @description Village activity and event gallery.
+     * @path /gallery_images/{imageId}
+     * @allow (list) Visitor browses the village photo gallery.
+     * @deny (delete) Non-admin user tries to remove a gallery image.
+     * @principle Public read with admin-only metadata management.
+     */
+    match /gallery_images/{imageId} {
+      allow get, list: if true;
+      allow create: if isAdmin() && matchesPathId(imageId);
+      allow update: if isAdmin() && existsInPath() && isIdImmutable();
+      allow delete: if isAdmin() && existsInPath();
+    }
+  }
+}

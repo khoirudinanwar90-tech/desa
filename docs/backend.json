@@ -1,0 +1,635 @@
+{
+  "entities": {
+    "NewsArticle": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "NewsArticle",
+      "type": "object",
+      "description": "Represents a news article or blog post published on the village website.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the NewsArticle entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the news article."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full content of the news article."
+        },
+        "summary": {
+          "type": "string",
+          "description": "A concise summary of the news article, potentially AI-generated, used for previews or card displays."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the main image associated with the news article."
+        },
+        "createdAt": {
+          "type": "string",
+          "description": "Timestamp when the news article was created and published.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "summary",
+        "imageUrl",
+        "createdAt"
+      ]
+    },
+    "Announcement": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Announcement",
+      "type": "object",
+      "description": "Represents an official announcement published by the village administration.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the Announcement entity."
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the announcement."
+        },
+        "content": {
+          "type": "string",
+          "description": "Full content of the announcement."
+        },
+        "summary": {
+          "type": "string",
+          "description": "A concise summary of the announcement, potentially AI-generated."
+        },
+        "publishedAt": {
+          "type": "string",
+          "description": "Timestamp when the announcement was officially published.",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "description": "Optional timestamp when the announcement is no longer considered active or relevant.",
+          "format": "date-time"
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "Optional URL of an image associated with the announcement.",
+          "format": "uri"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "content",
+        "summary",
+        "publishedAt"
+      ]
+    },
+    "ContactMessage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ContactMessage",
+      "type": "object",
+      "description": "Represents a message submitted by a visitor through the website's contact form.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the ContactMessage entity."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Name of the person who sent the message."
+        },
+        "senderEmail": {
+          "type": "string",
+          "description": "Email address of the sender.",
+          "format": "email"
+        },
+        "subject": {
+          "type": "string",
+          "description": "Subject line of the message."
+        },
+        "messageContent": {
+          "type": "string",
+          "description": "The actual content of the message."
+        },
+        "sentAt": {
+          "type": "string",
+          "description": "Timestamp when the message was sent.",
+          "format": "date-time"
+        },
+        "isRead": {
+          "type": "boolean",
+          "description": "Indicates whether the message has been read by an administrator."
+        }
+      },
+      "required": [
+        "id",
+        "senderName",
+        "senderEmail",
+        "subject",
+        "messageContent",
+        "sentAt",
+        "isRead"
+      ]
+    },
+    "VillageProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "VillageProfile",
+      "type": "object",
+      "description": "Stores general information and static content about the village, including its profile, vision, mission, and contact details for the website footer. This entity is expected to have a single record.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the VillageProfile entity. Expected to be a fixed value like 'main' as there should only be one profile."
+        },
+        "villageName": {
+          "type": "string",
+          "description": "The official name of the village."
+        },
+        "shortDescription": {
+          "type": "string",
+          "description": "A brief description of the village, suitable for a hero section or introductory text."
+        },
+        "longDescription": {
+          "type": "string",
+          "description": "Detailed description of the village, history, geography, suitable for the 'Profil Desa' page."
+        },
+        "vision": {
+          "type": "string",
+          "description": "The village's vision statement."
+        },
+        "mission": {
+          "type": "string",
+          "description": "The village's mission statement."
+        },
+        "address": {
+          "type": "string",
+          "description": "Full postal address of the village office, for the website footer."
+        },
+        "phoneNumber": {
+          "type": "string",
+          "description": "Primary contact phone number for the village office."
+        },
+        "email": {
+          "type": "string",
+          "description": "Official email address for the village office.",
+          "format": "email"
+        },
+        "facebookUrl": {
+          "type": "string",
+          "description": "URL to the village's official Facebook page.",
+          "format": "uri"
+        },
+        "twitterUrl": {
+          "type": "string",
+          "description": "URL to the village's official Twitter/X profile.",
+          "format": "uri"
+        },
+        "instagramUrl": {
+          "type": "string",
+          "description": "URL to the village's official Instagram profile.",
+          "format": "uri"
+        },
+        "youtubeUrl": {
+          "type": "string",
+          "description": "URL to the village's official YouTube channel.",
+          "format": "uri"
+        },
+        "logoUrl": {
+          "type": "string",
+          "description": "URL to the village's official logo image.",
+          "format": "uri"
+        },
+        "heroBannerImageUrls": {
+          "type": "array",
+          "description": "An array of URLs for images used in the main hero section slider/banner.",
+          "items": {
+            "type": "string"
+          }
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of the last update to the village profile information.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "villageName",
+        "shortDescription",
+        "longDescription",
+        "vision",
+        "mission",
+        "address",
+        "phoneNumber",
+        "email",
+        "heroBannerImageUrls",
+        "updatedAt"
+      ]
+    },
+    "OrganizationalMember": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OrganizationalMember",
+      "type": "object",
+      "description": "Represents an individual member or official within the village's organizational structure, displayed on the 'Struktur Organisasi' page.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the OrganizationalMember entity."
+        },
+        "name": {
+          "type": "string",
+          "description": "Full name of the organizational member."
+        },
+        "position": {
+          "type": "string",
+          "description": "The official position held by the member (e.g., 'Kepala Desa', 'Sekretaris Desa')."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the member's profile picture.",
+          "format": "uri"
+        },
+        "contactInfo": {
+          "type": "string",
+          "description": "Optional contact information for the member (e.g., specific email or phone)."
+        },
+        "order": {
+          "type": "number",
+          "description": "Numerical value to determine the display order of the member in the organizational chart (lower number appears first)."
+        },
+        "bio": {
+          "type": "string",
+          "description": "A short biography or description of the member's role and responsibilities."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "position",
+        "order",
+        "bio"
+      ]
+    },
+    "PopulationStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "PopulationStatistic",
+      "type": "object",
+      "description": "Stores aggregated demographic and general population statistics for the village, presented on the 'Data Penduduk' page. This entity does not store individual resident data.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the PopulationStatistic entity. Can represent a specific period, e.g., '2023-Q4'."
+        },
+        "year": {
+          "type": "number",
+          "description": "The year to which these population statistics apply."
+        },
+        "totalPopulation": {
+          "type": "number",
+          "description": "Total number of residents in the village."
+        },
+        "malePopulation": {
+          "type": "number",
+          "description": "Total number of male residents."
+        },
+        "femalePopulation": {
+          "type": "number",
+          "description": "Total number of female residents."
+        },
+        "familiesCount": {
+          "type": "number",
+          "description": "Total number of families or households in the village."
+        },
+        "updatedAt": {
+          "type": "string",
+          "description": "Timestamp of the last update to these population statistics.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "year",
+        "totalPopulation",
+        "malePopulation",
+        "femalePopulation",
+        "familiesCount",
+        "updatedAt"
+      ]
+    },
+    "AgeGroupStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AgeGroupStatistic",
+      "type": "object",
+      "description": "Represents a count of individuals within a specific age range, linked to a PopulationStatistic entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AgeGroupStatistic entity."
+        },
+        "populationStatisticId": {
+          "type": "string",
+          "description": "Reference to the PopulationStatistic entity this breakdown belongs to. (Relationship: PopulationStatistic 1:N AgeGroupStatistic)"
+        },
+        "range": {
+          "type": "string",
+          "description": "Age range, e.g., '0-5 years', '6-12 years', '18-65 years'."
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of people in this age range."
+        }
+      },
+      "required": [
+        "id",
+        "populationStatisticId",
+        "range",
+        "count"
+      ]
+    },
+    "OccupationStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "OccupationStatistic",
+      "type": "object",
+      "description": "Represents a count of individuals by their primary occupation, linked to a PopulationStatistic entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the OccupationStatistic entity."
+        },
+        "populationStatisticId": {
+          "type": "string",
+          "description": "Reference to the PopulationStatistic entity this breakdown belongs to. (Relationship: PopulationStatistic 1:N OccupationStatistic)"
+        },
+        "occupation": {
+          "type": "string",
+          "description": "Occupation type, e.g., 'Farmer', 'Trader', 'Civil Servant'."
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of people with this occupation."
+        }
+      },
+      "required": [
+        "id",
+        "populationStatisticId",
+        "occupation",
+        "count"
+      ]
+    },
+    "EducationStatistic": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EducationStatistic",
+      "type": "object",
+      "description": "Represents a count of individuals by their highest education level, linked to a PopulationStatistic entry.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the EducationStatistic entity."
+        },
+        "populationStatisticId": {
+          "type": "string",
+          "description": "Reference to the PopulationStatistic entity this breakdown belongs to. (Relationship: PopulationStatistic 1:N EducationStatistic)"
+        },
+        "level": {
+          "type": "string",
+          "description": "Education level, e.g., 'Tidak Sekolah', 'SD', 'SMP', 'SMA', 'Sarjana'."
+        },
+        "count": {
+          "type": "number",
+          "description": "Number of people with this education level."
+        }
+      },
+      "required": [
+        "id",
+        "populationStatisticId",
+        "level",
+        "count"
+      ]
+    },
+    "GalleryImage": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GalleryImage",
+      "type": "object",
+      "description": "Represents an image displayed in the village's photo gallery, typically for events or village activities.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the GalleryImage entity."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "URL of the image file stored in Firebase Storage.",
+          "format": "uri"
+        },
+        "caption": {
+          "type": "string",
+          "description": "A brief description or caption for the image."
+        },
+        "category": {
+          "type": "string",
+          "description": "Optional category for the image (e.g., 'Pembangunan', 'Acara Adat')."
+        },
+        "uploadedAt": {
+          "type": "string",
+          "description": "Timestamp when the image was uploaded to the gallery.",
+          "format": "date-time"
+        },
+        "displayOrder": {
+          "type": "number",
+          "description": "Numerical value to determine the display order of the image within the gallery or a specific category (lower number appears first)."
+        }
+      },
+      "required": [
+        "id",
+        "imageUrl",
+        "caption",
+        "uploadedAt",
+        "displayOrder"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/news_articles/{articleId}",
+        "definition": {
+          "entityName": "NewsArticle",
+          "schema": {
+            "$ref": "#/backend/entities/NewsArticle"
+          },
+          "description": "Stores individual news articles or blog posts. Publicly readable by all users. Writable by authenticated administrators. The document ID corresponds to the NewsArticle's 'id'."
+        }
+      },
+      {
+        "path": "/announcements/{announcementId}",
+        "definition": {
+          "entityName": "Announcement",
+          "schema": {
+            "$ref": "#/backend/entities/Announcement"
+          },
+          "description": "Stores official village announcements. Publicly readable by all users. Writable by authenticated administrators. The document ID corresponds to the Announcement's 'id'."
+        }
+      },
+      {
+        "path": "/contact_messages/{messageId}",
+        "definition": {
+          "entityName": "ContactMessage",
+          "schema": {
+            "$ref": "#/backend/entities/ContactMessage"
+          },
+          "description": "Stores messages submitted through the website's contact form. Publicly writable (create) by anonymous users. Readable and updatable (e.g., 'isRead' status) only by authenticated administrators. The document ID corresponds to the ContactMessage's 'id'.",
+          "params": [
+            {
+              "name": "messageId",
+              "description": "Unique identifier for the contact message."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/village_profile/main",
+        "definition": {
+          "entityName": "VillageProfile",
+          "schema": {
+            "$ref": "#/backend/entities/VillageProfile"
+          },
+          "description": "A single document containing all static village information (name, description, vision, mission, contact, social media, hero banner images). Publicly readable by all users. Writable only by authenticated administrators. The document ID is fixed as 'main'."
+        }
+      },
+      {
+        "path": "/organizational_members/{memberId}",
+        "definition": {
+          "entityName": "OrganizationalMember",
+          "schema": {
+            "$ref": "#/backend/entities/OrganizationalMember"
+          },
+          "description": "Stores information about individual members of the village's organizational structure. Publicly readable by all users. Writable by authenticated administrators. The document ID corresponds to the OrganizationalMember's 'id'.",
+          "params": [
+            {
+              "name": "memberId",
+              "description": "Unique identifier for the organizational member."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/population_statistics/{statisticId}",
+        "definition": {
+          "entityName": "PopulationStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/PopulationStatistic"
+          },
+          "description": "Stores aggregated demographic and population statistics for the village, typically for a specific period. Publicly readable by all users. Writable by authenticated administrators. The document ID corresponds to the PopulationStatistic's 'id'.",
+          "params": [
+            {
+              "name": "statisticId",
+              "description": "Unique identifier for the population statistic entry (e.g., '2023-Q4')."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/population_statistics/{statisticId}/age_groups/{ageGroupId}",
+        "definition": {
+          "entityName": "AgeGroupStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/AgeGroupStatistic"
+          },
+          "description": "A subcollection storing counts of individuals within specific age ranges, linked to a parent PopulationStatistic. Publicly readable by all users. Writable by authenticated administrators. The 'populationStatisticId' from the schema is implicit in the path. The document ID corresponds to the AgeGroupStatistic's 'id'.",
+          "params": [
+            {
+              "name": "statisticId",
+              "description": "Identifier of the parent PopulationStatistic."
+            },
+            {
+              "name": "ageGroupId",
+              "description": "Unique identifier for the age group statistic."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/population_statistics/{statisticId}/occupations/{occupationId}",
+        "definition": {
+          "entityName": "OccupationStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/OccupationStatistic"
+          },
+          "description": "A subcollection storing counts of individuals by their primary occupation, linked to a parent PopulationStatistic. Publicly readable by all users. Writable by authenticated administrators. The 'populationStatisticId' from the schema is implicit in the path. The document ID corresponds to the OccupationStatistic's 'id'.",
+          "params": [
+            {
+              "name": "statisticId",
+              "description": "Identifier of the parent PopulationStatistic."
+            },
+            {
+              "name": "occupationId",
+              "description": "Unique identifier for the occupation statistic."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/population_statistics/{statisticId}/education_levels/{educationId}",
+        "definition": {
+          "entityName": "EducationStatistic",
+          "schema": {
+            "$ref": "#/backend/entities/EducationStatistic"
+          },
+          "description": "A subcollection storing counts of individuals by their highest education level, linked to a parent PopulationStatistic. Publicly readable by all users. Writable by authenticated administrators. The 'populationStatisticId' from the schema is implicit in the path. The document ID corresponds to the EducationStatistic's 'id'.",
+          "params": [
+            {
+              "name": "statisticId",
+              "description": "Identifier of the parent PopulationStatistic."
+            },
+            {
+              "name": "educationId",
+              "description": "Unique identifier for the education level statistic."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/gallery_images/{imageId}",
+        "definition": {
+          "entityName": "GalleryImage",
+          "schema": {
+            "$ref": "#/backend/entities/GalleryImage"
+          },
+          "description": "Stores information about images displayed in the village's photo gallery. Publicly readable by all users. Writable by authenticated administrators. The document ID corresponds to the GalleryImage's 'id'.",
+          "params": [
+            {
+              "name": "imageId",
+              "description": "Unique identifier for the gallery image."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/roles_admin/{uid}",
+        "definition": {
+          "entityName": "AdminRole",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "This collection serves as the database-backed access control (DBAC) for administrators. The existence of a document with a user's `uid` in this collection grants them administrative privileges. Only authenticated users can manage (create/delete) entries in this collection to assign/revoke admin roles. Documents can be empty or contain basic role metadata.",
+          "params": [
+            {
+              "name": "uid",
+              "description": "The unique Firebase Authentication User ID of an administrator."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to be secure, scalable, and highly debuggable, strictly adhering to the core design principles and strategy mandates. \n\n**Authorization Independence (CRITICAL)** is achieved by decoupling authorization logic from hierarchical data dependencies. For publicly accessible data (e.g., `news_articles`, `announcements`, `village_profile`, `organizational_members`, `population_statistics` and its subcollections, `gallery_images`), read access is granted globally, requiring no authentication or complex checks. For write operations across all managed content (news, announcements, profile, organizational members, population data, gallery images, contact messages status), access is exclusively granted to authenticated users whose `uid` exists as a document in the dedicated `/roles_admin/{uid}` collection. This direct `get(/roles_admin/$(request.auth.uid)).exists()` check eliminates `get()` calls that would otherwise traverse parent documents for authorization, thereby supporting atomic operations and simplifying rule debugging significantly. The `ContactMessage` collection uniquely allows anonymous `create` for public submissions while restricting `read` and `update` to administrators via the `/roles_admin` check.\n\n**Clarity of Intent and Debuggability** are enhanced by using descriptive collection names (e.g., `news_articles` instead of `posts`) and clear path parameters (e.g., `{articleId}`, `{statisticId}`). This makes the purpose and access requirements of each collection immediately apparent.\n\n**DBAC (Database-Backed Access Control)** is implemented using the `/roles_admin/{uid}` collection. An administrator's role is confirmed by the *existence* of their `uid` document in this collection, avoiding reliance on custom claims or complex database lookups.\n\n**QAPs (Rules are not Filters)** are fundamental to this design through **Structural Segregation**. Each top-level collection (`news_articles`, `announcements`, `gallery_images`, `organizational_members`, `population_statistics`) represents a homogeneous security posture (e.g., all documents in `/news_articles` are publicly readable). This means `list` queries on these collections will not need `where` clauses for authorization, preventing query filtering and ensuring predictable rule behavior. For example, a user querying `/news_articles` will retrieve all articles, as they are all intended for public consumption. Similarly, `/contact_messages` is segregated such that only authenticated administrators can read/list its contents, ensuring privacy and enabling efficient admin-only queries.\n\n**Invariants** such as ownership (implicit via admin role), timestamps, and denormalized data are maintained within the schema itself, and the structure supports these by providing clear locations for such data without interfering with authorization logic. The `VillageProfile` entity, intended for a single record, is placed at a specific path `/village_profile/main`, simplifying its access and management."
+  }
+}
