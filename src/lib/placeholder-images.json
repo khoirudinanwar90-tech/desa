@@ -1,3 +1,52 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "village-hero",
+      "description": "Indonesian village landscape with mountains and rice fields",
+      "imageUrl": "https://images.unsplash.com/photo-1697601287484-35794754a866?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx2aWxsYWdlJTIwcmljZS1maWVsZHN8ZW58MHx8fHwxNzcyNTE4ODYyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "village rice-fields"
+    },
+    {
+      "id": "village-activity",
+      "description": "Village community gathering",
+      "imageUrl": "https://images.unsplash.com/photo-1771340591381-e72f1b148b14?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxjb21tdW5pdHklMjBnYXRoZXJpbmd8ZW58MHx8fHwxNzcyMzk5NjM2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "community gathering"
+    },
+    {
+      "id": "news-1",
+      "description": "Harvest festival in the village",
+      "imageUrl": "https://images.unsplash.com/photo-1477141970786-c4258cdd87ce?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxoYXJ2ZXN0JTIwZmVzdGl2YWx8ZW58MHx8fHwxNzcyNTE4ODYzfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "harvest festival"
+    },
+    {
+      "id": "news-2",
+      "description": "Village infrastructure project",
+      "imageUrl": "https://images.unsplash.com/photo-1733560241250-c8af303686a4?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxjb25zdHJ1Y3Rpb24lMjByb2FkfGVufDB8fHx8MTc3MjUxODg2Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "construction road"
+    },
+    {
+      "id": "news-3",
+      "description": "Village meeting in progress",
+      "imageUrl": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWV0aW5nJTIwcm9vbXxlbnwwfHx8fDE3NzI1MDYwODZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "meeting room"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Local village handicraft",
+      "imageUrl": "https://images.unsplash.com/photo-1699371829505-e9fdde74e869?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxjcmFmdHMlMjB2aWxsYWdlfGVufDB8fHx8MTc3MjUxODg2M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "crafts village"
+    },
+    {
+      "id": "gallery-2",
+      "description": "Children playing in village park",
+      "imageUrl": "https://images.unsplash.com/photo-1596464716127-f2a82984de30?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxraWRzJTIwcGxheWluZ3xlbnwwfHx8fDE3NzI0Mjg3OTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "kids playing"
+    },
+    {
+      "id": "leader-photo",
+      "description": "Village head portrait",
+      "imageUrl": "https://images.unsplash.com/photo-1568316674077-d72ee56de61c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBtYW58ZW58MHx8fHwxNzcyNDY3NjUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "professional man"
+    }
+  ]
 }
