@@ -3,21 +3,22 @@
 
 import { useState, useEffect } from "react";
 import { onAuthStateChanged, signOut } from "firebase/auth";
-import { auth, db } from "@/lib/firebase";
+import { useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Plus, Sparkles } from "lucide-react";
+import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Sparkles, UserCircle } from "lucide-react";
 import { AdminNewsManager } from "@/components/admin/AdminNewsManager";
 import { AdminAnnouncementManager } from "@/components/admin/AdminAnnouncementManager";
 import { AdminMessagesManager } from "@/components/admin/AdminMessagesManager";
+import { AdminProfileManager } from "@/components/admin/AdminProfileManager";
 import { AIAssistantTool } from "@/components/admin/AIAssistantTool";
 
 export default function AdminDashboard() {
   const [user, setUser] = useState<any>(null);
   const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
+  const auth = useAuth();
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
@@ -29,7 +30,7 @@ export default function AdminDashboard() {
       }
     });
     return () => unsubscribe();
-  }, [router]);
+  }, [auth, router]);
 
   const handleLogout = async () => {
     await signOut(auth);
@@ -59,6 +60,9 @@ export default function AdminDashboard() {
 
         <Tabs defaultValue="news" className="space-y-8">
           <TabsList className="bg-white p-1 rounded-2xl shadow-sm border h-14 w-full md:w-auto overflow-x-auto justify-start md:justify-center">
+            <TabsTrigger value="profile" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+              <UserCircle size={18} /> Profil Desa
+            </TabsTrigger>
             <TabsTrigger value="news" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
               <Newspaper size={18} /> Berita
             </TabsTrigger>
@@ -72,6 +76,10 @@ export default function AdminDashboard() {
               <Sparkles size={18} /> AI Assistant
             </TabsTrigger>
           </TabsList>
+
+          <TabsContent value="profile" className="mt-0">
+            <AdminProfileManager />
+          </TabsContent>
 
           <TabsContent value="news" className="mt-0">
             <AdminNewsManager />

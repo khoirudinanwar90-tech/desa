@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { db, storage } from "@/lib/firebase";
+import { useFirestore } from "@/firebase";
 import { 
   collection, 
   getDocs, 
@@ -14,17 +14,19 @@ import {
   orderBy, 
   serverTimestamp 
 } from "firebase/firestore";
-import { ref, uploadBytes, getDownloadURL } from "firebase/storage";
+import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Plus, Edit, Trash2, Image as ImageIcon, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 
 export function AdminNewsManager() {
+  const db = useFirestore();
+  const storage = getStorage();
   const [news, setNews] = useState<any[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -35,13 +37,15 @@ export function AdminNewsManager() {
   const [formData, setFormData] = useState({
     title: "",
     content: "",
+    summary: "",
     image: null as File | null
   });
 
   const fetchNews = async () => {
+    if (!db) return;
     setIsLoading(true);
     try {
-      const q = query(collection(db, "berita"), orderBy("createdAt", "desc"));
+      const q = query(collection(db, "news_articles"), orderBy("createdAt", "desc"));
       const snapshot = await getDocs(q);
       const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
       setNews(data);
@@ -54,10 +58,11 @@ export function AdminNewsManager() {
 
   useEffect(() => {
     fetchNews();
-  }, []);
+  }, [db]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!db) return;
     setIsSubmitting(true);
     try {
       let imageUrl = "";
@@ -67,28 +72,28 @@ export function AdminNewsManager() {
         imageUrl = await getDownloadURL(uploadResult.ref);
       }
 
-      const data = {
+      const newsId = editId || doc(collection(db, "news_articles")).id;
+      const data: any = {
+        id: newsId,
         title: formData.title,
         content: formData.content,
+        summary: formData.summary || formData.content.substring(0, 150) + "...",
         updatedAt: serverTimestamp(),
       };
 
+      if (imageUrl) data.imageUrl = imageUrl;
+
       if (editId) {
-        const updateData: any = { ...data };
-        if (imageUrl) updateData.imageUrl = imageUrl;
-        await updateDoc(doc(db, "berita", editId), updateData);
+        await updateDoc(doc(db, "news_articles", editId), data);
         toast({ title: "Berhasil", description: "Berita telah diperbarui." });
       } else {
-        await addDoc(collection(db, "berita"), {
-          ...data,
-          imageUrl,
-          createdAt: serverTimestamp()
-        });
+        data.createdAt = serverTimestamp();
+        await addDoc(collection(db, "news_articles"), data);
         toast({ title: "Berhasil", description: "Berita baru telah ditambahkan." });
       }
 
       setIsOpen(false);
-      setFormData({ title: "", content: "", image: null });
+      setFormData({ title: "", content: "", summary: "", image: null });
       setEditId(null);
       fetchNews();
     } catch (error) {
@@ -103,15 +108,17 @@ export function AdminNewsManager() {
     setFormData({
       title: item.title,
       content: item.content,
+      summary: item.summary || "",
       image: null
     });
     setIsOpen(true);
   };
 
   const handleDelete = async (id: string) => {
+    if (!db) return;
     if (confirm("Apakah Anda yakin ingin menghapus berita ini?")) {
       try {
-        await deleteDoc(doc(db, "berita", id));
+        await deleteDoc(doc(db, "news_articles", id));
         toast({ title: "Terhapus", description: "Berita telah dihapus." });
         fetchNews();
       } catch (error) {
@@ -126,7 +133,7 @@ export function AdminNewsManager() {
         <h2 className="text-2xl font-bold">Manajemen Berita</h2>
         <Dialog open={isOpen} onOpenChange={setIsOpen}>
           <DialogTrigger asChild>
-            <Button className="rounded-full gap-2" onClick={() => { setEditId(null); setFormData({ title: "", content: "", image: null }); }}>
+            <Button className="rounded-full gap-2" onClick={() => { setEditId(null); setFormData({ title: "", content: "", summary: "", image: null }); }}>
               <Plus size={18} /> Tambah Berita
             </Button>
           </DialogTrigger>
@@ -144,7 +151,16 @@ export function AdminNewsManager() {
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-bold">Konten</label>
+                <label className="text-sm font-bold">Ringkasan (Summary)</label>
+                <Textarea 
+                  rows={2} 
+                  value={formData.summary} 
+                  onChange={(e) => setFormData({ ...formData, summary: e.target.value })} 
+                  placeholder="Opsional: Ringkasan singkat untuk tampilan kartu"
+                />
+              </div>
+              <div className="space-y-2">
+                <label className="text-sm font-bold">Konten Lengkap</label>
                 <Textarea 
                   required 
                   rows={8} 

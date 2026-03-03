@@ -8,10 +8,11 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { db } from "@/lib/firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { useFirestore } from "@/firebase";
+import { collection, setDoc, doc, serverTimestamp } from "firebase/firestore";
 
 export default function ContactPage() {
+  const db = useFirestore();
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
@@ -23,12 +24,19 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!db) return;
     setIsSubmitting(true);
 
     try {
-      await addDoc(collection(db, "pesan_kontak"), {
-        ...formData,
-        timestamp: serverTimestamp()
+      const messageId = doc(collection(db, "contact_messages")).id;
+      await setDoc(doc(db, "contact_messages", messageId), {
+        id: messageId,
+        senderName: formData.name,
+        senderEmail: formData.email,
+        subject: formData.subject,
+        messageContent: formData.message,
+        sentAt: serverTimestamp(),
+        isRead: false
       });
 
       toast({
@@ -167,14 +175,6 @@ export default function ContactPage() {
               </form>
             </Card>
           </div>
-        </div>
-      </div>
-
-      {/* Map Placeholder */}
-      <div className="mt-24 container mx-auto px-4">
-        <div className="rounded-3xl overflow-hidden shadow-xl h-[450px] bg-muted flex items-center justify-center relative border-4 border-white">
-          <MapPin size={48} className="text-primary opacity-20" />
-          <span className="absolute inset-0 flex items-center justify-center font-bold text-muted-foreground">Peta Lokasi Desa (Google Maps Integration)</span>
         </div>
       </div>
     </div>
