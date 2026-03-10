@@ -19,7 +19,7 @@ A modern, responsive village profile website built with Next.js, Tailwind CSS, a
 
 ## Panduan Upload ke GitHub
 
-Gunakan perintah berikut di terminal Anda untuk mengunggah proyek ini ke repositori GitHub baru:
+Gunakan perintah berikut di terminal Anda untuk mengunggah proyek ini ke repositori GitHub Anda:
 
 1. **Inisialisasi Git Lokal:**
    ```bash
@@ -37,9 +37,8 @@ Gunakan perintah berikut di terminal Anda untuk mengunggah proyek ini ke reposit
    ```
 
 4. **Hubungkan ke GitHub:**
-   *(Ganti URL di bawah dengan URL repositori yang Anda buat di GitHub)*
    ```bash
-   git remote add origin https://github.com/USERNAME/NAMA_REPO.git
+   git remote add origin https://github.com/khoirudinanwar90-tech/web_desa.git
    git branch -M main
    ```
 
@@ -74,7 +73,7 @@ Proyek ini dioptimalkan untuk Firebase App Hosting.
 1. Install Firebase CLI: `npm install -g firebase-tools`.
 2. Login: `firebase login`.
 3. Inisialisasi: `firebase apphosting:backends:create`.
-4. Hubungkan dengan akun GitHub Anda dan pilih repositori yang tadi di-upload.
+4. Hubungkan dengan akun GitHub Anda dan pilih repositori `web_desa`.
 5. Firebase akan otomatis melakukan build dan deploy setiap kali Anda melakukan push ke branch main.
 
 ## Admin Access
