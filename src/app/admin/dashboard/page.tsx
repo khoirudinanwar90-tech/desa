@@ -7,12 +7,13 @@ import { useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Sparkles, UserCircle, Users } from "lucide-react";
+import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Sparkles, UserCircle, Users, Image as ImageIcon } from "lucide-react";
 import { AdminNewsManager } from "@/components/admin/AdminNewsManager";
 import { AdminAnnouncementManager } from "@/components/admin/AdminAnnouncementManager";
 import { AdminMessagesManager } from "@/components/admin/AdminMessagesManager";
 import { AdminProfileManager } from "@/components/admin/AdminProfileManager";
 import { AdminPopulationManager } from "@/components/admin/AdminPopulationManager";
+import { AdminGalleryManager } from "@/components/admin/AdminGalleryManager";
 import { AIAssistantTool } from "@/components/admin/AIAssistantTool";
 
 export default function AdminDashboard() {
@@ -73,6 +74,9 @@ export default function AdminDashboard() {
             <TabsTrigger value="announcements" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
               <Bell size={18} /> Pengumuman
             </TabsTrigger>
+            <TabsTrigger value="gallery" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+              <ImageIcon size={18} /> Galeri
+            </TabsTrigger>
             <TabsTrigger value="messages" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
               <MessageSquare size={18} /> Pesan
             </TabsTrigger>
@@ -95,6 +99,10 @@ export default function AdminDashboard() {
 
           <TabsContent value="announcements" className="mt-0">
             <AdminAnnouncementManager />
+          </TabsContent>
+
+          <TabsContent value="gallery" className="mt-0">
+            <AdminGalleryManager />
           </TabsContent>
 
           <TabsContent value="messages" className="mt-0">
