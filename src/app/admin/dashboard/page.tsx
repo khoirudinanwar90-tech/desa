@@ -7,11 +7,12 @@ import { useAuth } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Sparkles, UserCircle } from "lucide-react";
+import { LayoutDashboard, Newspaper, Bell, MessageSquare, LogOut, Sparkles, UserCircle, Users } from "lucide-react";
 import { AdminNewsManager } from "@/components/admin/AdminNewsManager";
 import { AdminAnnouncementManager } from "@/components/admin/AdminAnnouncementManager";
 import { AdminMessagesManager } from "@/components/admin/AdminMessagesManager";
 import { AdminProfileManager } from "@/components/admin/AdminProfileManager";
+import { AdminPopulationManager } from "@/components/admin/AdminPopulationManager";
 import { AIAssistantTool } from "@/components/admin/AIAssistantTool";
 
 export default function AdminDashboard() {
@@ -61,7 +62,10 @@ export default function AdminDashboard() {
         <Tabs defaultValue="news" className="space-y-8">
           <TabsList className="bg-white p-1 rounded-2xl shadow-sm border h-14 w-full md:w-auto overflow-x-auto justify-start md:justify-center">
             <TabsTrigger value="profile" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
-              <UserCircle size={18} /> Profil Desa
+              <UserCircle size={18} /> Profil
+            </TabsTrigger>
+            <TabsTrigger value="population" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
+              <Users size={18} /> Penduduk
             </TabsTrigger>
             <TabsTrigger value="news" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
               <Newspaper size={18} /> Berita
@@ -70,15 +74,19 @@ export default function AdminDashboard() {
               <Bell size={18} /> Pengumuman
             </TabsTrigger>
             <TabsTrigger value="messages" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
-              <MessageSquare size={18} /> Pesan Masuk
+              <MessageSquare size={18} /> Pesan
             </TabsTrigger>
             <TabsTrigger value="ai-assistant" className="rounded-xl px-6 h-11 gap-2 data-[state=active]:bg-primary data-[state=active]:text-white">
-              <Sparkles size={18} /> AI Assistant
+              <Sparkles size={18} /> AI
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="profile" className="mt-0">
             <AdminProfileManager />
+          </TabsContent>
+
+          <TabsContent value="population" className="mt-0">
+            <AdminPopulationManager />
           </TabsContent>
 
           <TabsContent value="news" className="mt-0">
