@@ -1,63 +1,41 @@
-
 # Desa Insight - Website Profil Desa
 
 A modern, responsive village profile website built with Next.js, Tailwind CSS, and Firebase.
 
-## Features
-- Public village profile with Vision/Mission, News, and Announcements.
-- Admin dashboard with CRUD for News & Announcements.
-- Secure login for administrators.
-- AI-powered content drafting tool.
-- Contact form submissions directly to Firestore.
-- Population statistics visualization.
-- Gallery documentation.
+## Fitur Utama
+- **Profil Desa**: Visi, Misi, dan Sejarah.
+- **Berita & Pengumuman**: Update informasi terkini dari pemerintah desa.
+- **Data Penduduk**: Visualisasi statistik kependudukan yang transparan.
+- **Galeri Foto**: Dokumentasi kegiatan dan pembangunan desa.
+- **Admin Dashboard**: Kelola konten secara dinamis (CRUD).
+- **AI Assistant**: Bantu draf pengumuman dan ringkasan berita dengan AI.
 
-## Tech Stack
-- **Frontend**: Next.js (App Router), Tailwind CSS, Shadcn UI
-- **Backend**: Firebase (Auth, Firestore, Storage)
-- **AI**: Google Gemini (via Genkit)
+## Cara Menghubungkan ke GitHub
 
-## Panduan Upload ke GitHub
+Ikuti langkah-langkah berikut di terminal komputer Anda untuk mengunggah proyek ke repositori `web_desa`:
 
-Gunakan perintah berikut di terminal Anda untuk mengunggah proyek ini ke repositori GitHub Anda:
-
-1. **Inisialisasi Git Lokal:**
+1. **Inisialisasi Git dan Commit Pertama:**
    ```bash
    git init
-   ```
-
-2. **Tambahkan File ke Staging:**
-   ```bash
    git add .
-   ```
-
-3. **Commit Perubahan Pertama:**
-   ```bash
    git commit -m "Initial commit: Website Desa Insight Lengkap"
    ```
 
-4. **Hubungkan ke GitHub:**
+2. **Hubungkan ke Repositori GitHub Anda:**
    ```bash
-   git remote add origin https://github.com/khoirudinanwar90-tech/web_desa.git
    git branch -M main
+   git remote add origin https://github.com/khoirudinanwar90-tech/web_desa.git
    ```
 
-5. **Push ke GitHub:**
+3. **Push ke GitHub:**
    ```bash
    git push -u origin main
    ```
 
-## Setup & Deployment ke Firebase
+## Konfigurasi Firebase
 
-### 1. Firebase Project Setup
-1. Create a project in [Firebase Console](https://console.firebase.google.com/).
-2. Enable **Authentication** (Email/Password).
-3. Enable **Cloud Firestore**.
-4. Enable **Cloud Storage**.
-5. Add a Web App to your project and copy the config.
-
-### 2. Environment Variables
-Create a `.env.local` file with the following keys:
+### 1. Environment Variables
+Buat file `.env.local` di root folder dan isi dengan konfigurasi dari Firebase Console:
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
@@ -67,14 +45,11 @@ NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
 NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 ```
 
-### 3. Deploy to Firebase App Hosting
-Proyek ini dioptimalkan untuk Firebase App Hosting.
+### 2. Deploy ke Firebase App Hosting
+1. Hubungkan repositori GitHub Anda di [Firebase Console](https://console.firebase.google.com/).
+2. Aktifkan **App Hosting**.
+3. Pilih repositori `web_desa`.
+4. Firebase akan otomatis melakukan build dan deploy setiap kali Anda melakukan `git push`.
 
-1. Install Firebase CLI: `npm install -g firebase-tools`.
-2. Login: `firebase login`.
-3. Inisialisasi: `firebase apphosting:backends:create`.
-4. Hubungkan dengan akun GitHub Anda dan pilih repositori `web_desa`.
-5. Firebase akan otomatis melakukan build dan deploy setiap kali Anda melakukan push ke branch main.
-
-## Admin Access
-Akses portal admin di `/admin/login`. Akun default harus dibuat secara manual melalui Firebase Authentication console untuk keamanan pertama kali.
+## Akses Admin
+Akses portal admin di `/admin/login`. Pastikan Anda sudah mendaftarkan akun di Firebase Authentication.
