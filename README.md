@@ -2,32 +2,36 @@
 
 A modern, responsive village profile website built with Next.js, Tailwind CSS, and Firebase.
 
-## Fitur Utama
-- **Profil Desa**: Visi, Misi, dan Sejarah.
-- **Berita & Pengumuman**: Update informasi terkini dari pemerintah desa.
-- **Data Penduduk**: Visualisasi statistik kependudukan yang transparan.
-- **Galeri Foto**: Dokumentasi kegiatan dan pembangunan desa.
-- **Admin Dashboard**: Kelola konten secara dinamis (CRUD).
-- **AI Assistant**: Bantu draf pengumuman dan ringkasan berita dengan AI.
-
 ## Cara Mengunggah ke GitHub
 
 Buka terminal di komputer Anda, masuk ke folder proyek ini, dan jalankan perintah berikut secara berurutan:
 
-1. **Inisialisasi Git dan Commit:**
+1. **Inisialisasi Git:**
    ```bash
    git init
+   ```
+
+2. **Tambahkan semua file ke staging area:**
+   ```bash
    git add .
+   ```
+
+3. **Lakukan Commit pertama Anda:**
+   ```bash
    git commit -m "Initial commit: Website Desa Insight Lengkap"
    ```
 
-2. **Hubungkan ke Repositori GitHub Anda:**
+4. **Atur branch utama ke 'main':**
    ```bash
    git branch -M main
+   ```
+
+5. **Hubungkan ke repositori GitHub Anda:**
+   ```bash
    git remote add origin https://github.com/khoirudinanwar90-tech/web_desa.git
    ```
 
-3. **Push ke GitHub:**
+6. **Push kode ke GitHub:**
    ```bash
    git push -u origin main
    ```
@@ -51,5 +55,10 @@ NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
 3. Pilih repositori `web_desa`.
 4. Firebase akan otomatis melakukan build dan deploy setiap kali Anda melakukan `git push`.
 
-## Akses Admin
-Akses portal admin di `/admin/login`. Pastikan Anda sudah mendaftarkan akun di Firebase Authentication.
+## Fitur Utama
+- **Profil Desa**: Visi, Misi, dan Sejarah.
+- **Berita & Pengumuman**: Update informasi terkini dari pemerintah desa.
+- **Data Penduduk**: Visualisasi statistik kependudukan yang transparan.
+- **Galeri Foto**: Dokumentasi kegiatan dan pembangunan desa.
+- **Admin Dashboard**: Kelola konten secara dinamis (CRUD).
+- **AI Assistant**: Bantu draf pengumuman dan ringkasan berita dengan AI.
