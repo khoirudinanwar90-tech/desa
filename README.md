@@ -4,7 +4,7 @@ A modern, responsive village profile website built with Next.js, Tailwind CSS, a
 
 ## Cara Mengunggah ke GitHub
 
-Buka terminal di komputer Anda, masuk ke folder proyek ini, dan jalankan perintah berikut secara berurutan:
+Buka terminal di komputer Anda (Command Prompt, PowerShell, atau Terminal di VS Code), masuk ke folder proyek ini, dan jalankan perintah berikut secara berurutan:
 
 1. **Inisialisasi Git:**
    ```bash
@@ -39,7 +39,7 @@ Buka terminal di komputer Anda, masuk ke folder proyek ini, dan jalankan perinta
 ## Konfigurasi Firebase
 
 ### 1. Environment Variables
-Buat file `.env.local` di root folder dan isi dengan konfigurasi dari Firebase Console:
+Buat file `.env` di root folder dan isi dengan konfigurasi dari Firebase Console (jangan diunggah ke GitHub):
 ```env
 NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
 NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project_id.firebaseapp.com
