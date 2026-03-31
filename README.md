@@ -10,11 +10,11 @@ A modern, responsive village profile website built with Next.js, Tailwind CSS, a
 - **Admin Dashboard**: Kelola konten secara dinamis (CRUD).
 - **AI Assistant**: Bantu draf pengumuman dan ringkasan berita dengan AI.
 
-## Cara Menghubungkan ke GitHub
+## Cara Mengunggah ke GitHub
 
-Ikuti langkah-langkah berikut di terminal komputer Anda untuk mengunggah proyek ke repositori `web_desa`:
+Buka terminal di komputer Anda, masuk ke folder proyek ini, dan jalankan perintah berikut secara berurutan:
 
-1. **Inisialisasi Git dan Commit Pertama:**
+1. **Inisialisasi Git dan Commit:**
    ```bash
    git init
    git add .
